@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>考前小抄 · 合格电台 GOKAKU FM</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #143441;
+      --ink-strong: #0c2633;
+      --muted: #586c70;
+      --paper: #f4eee2;
+      --card: #fffdf7;
+      --line: #d8cfbf;
+      --coral: #c7523d;
+      --coral-soft: #fbe6dd;
+      --teal: #1b6c64;
+      --teal-soft: #e2efe9;
+      --gold: #eab54a;
+      --gold-soft: #fbf0cc;
+      --sans: "Aptos", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --jp: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      --serif: Georgia, "Times New Roman", "Songti SC", serif;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #a36610; outline-offset: 3px; }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px clamp(16px, 4vw, 48px);
+      color: #fff7e8;
+      background: #102f3b;
+      box-shadow: 0 4px 18px rgba(9, 32, 42, .2);
+    }
+    .toolbar p { margin: 0; font-size: 13px; }
+    .toolbar p strong { color: #f3d17e; letter-spacing: .03em; }
+    .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 7px 15px;
+      border: 1px solid rgba(255, 247, 232, .42);
+      border-radius: 9px;
+      color: #fff7e8;
+      background: transparent;
+      font-weight: 650;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .tool-btn:hover { background: rgba(255, 255, 255, .1); }
+    .tool-btn.primary { border-color: #ef785e; background: #df6149; color: #fff; }
+    .tool-btn.primary:hover { background: #c95039; }
+    .sheets { padding: 24px 12px 40px; display: grid; gap: 24px; justify-items: center; }
+    .sheet {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 210mm;
+      height: 297mm;
+      padding: 10mm 10.5mm 8mm;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid #d8cbb4;
+      box-shadow: 0 14px 34px -24px rgba(12, 38, 51, .55);
+    }
+    .sheet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: var(--ink-strong);
+      font-weight: 900;
+      font-size: 19px;
+      line-height: 1;
+    }
+    .brand b { display: block; font-family: var(--serif); font-size: 13px; letter-spacing: .1em; line-height: 1.15; }
+    .brand small { display: block; font-size: 9px; letter-spacing: .15em; color: var(--muted); line-height: 1.3; }
+    .sheet-meta { text-align: right; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--muted); line-height: 1.35; }
+    .sheet-meta b { color: var(--coral); }
+    .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 9px; }
+    .kicker { margin: 0 0 2px; color: var(--teal); font-family: var(--serif); font-weight: 700; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; color: var(--ink-strong); font-size: 29px; font-weight: 850; line-height: 1.22; letter-spacing: -.035em; }
+    h1 em { color: var(--coral); font-style: normal; background: linear-gradient(transparent 68%, var(--gold-soft) 68%); padding: 0 2px; }
+    .hero-note { flex: none; max-width: 194px; margin: 0 0 2px; color: var(--muted); font-size: 11px; line-height: 1.55; text-align: right; }
+    .exam-strip {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 12px;
+      margin-top: 9px;
+      padding: 7px 11px;
+      border: 1px solid #d7caaf;
+      border-left: 4px solid var(--coral);
+      border-radius: 0 7px 7px 0;
+      background: #fbf6e9;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .exam-strip b { color: var(--ink-strong); }
+    .exam-strip .tag-no { color: var(--coral); font-family: var(--serif); font-weight: 700; margin-right: 4px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 11px; margin-bottom: 4px; }
+    .section-head h2 { margin: 0; color: var(--ink-strong); font-size: 17px; font-weight: 850; letter-spacing: -.01em; line-height: 1.35; }
+    .section-head h2 span { color: var(--coral); font-family: var(--serif); margin-right: 5px; }
+    .section-head small { color: var(--muted); font-size: 9.5px; white-space: nowrap; }
+    .pitch-legend {
+      margin: 0 0 7px;
+      padding: 6px 9px;
+      border-radius: 5px;
+      background: var(--teal-soft);
+      color: #173e42;
+      font-size: 10.5px;
+      line-height: 1.65;
+    }
+    .pitch-legend strong { color: #0e4e48; }
+    .pitch-legend .dot { display: inline-block; margin: 0 2px 0 9px; padding: 0 4px; border-radius: 3px; background: #fffdf7; color: var(--teal); font-weight: 800; font-family: var(--serif); }
+    .pitch-legend .dot:first-child { margin-left: 0; }
+    .word-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; align-items: start; }
+    .word-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+    .word-row { padding: 5px 0 5.5px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+    .word-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; }
+    .num { flex: none; width: 17px; color: #9b7d49; font-family: var(--serif); font-size: 10px; font-weight: 700; }
+    .jp { color: var(--ink-strong); font-family: var(--jp); font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: .015em; }
+    .kana { color: var(--teal); font-family: var(--jp); font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+    .accent { display: inline-block; margin-left: 2px; padding: 0 5px; border: 1px solid #d8bd84; border-radius: 4px; background: var(--gold-soft); color: #7b4d08; font-family: var(--serif); font-size: 12px; font-weight: 700; line-height: 1.5; }
+    .accent.zero { background: #f6f0dd; color: #68562d; border-color: #d6caad; }
+    .accent.unmarked { background: #f1eee7; color: #56626a; border-color: #d4d0c7; font-size: 11px; }
+    .tag { display: inline-block; padding: 0 4px; border-radius: 3px; font-size: 8.5px; line-height: 1.55; font-weight: 700; white-space: nowrap; }
+    .tag.long { background: #f7e7b3; color: #704d07; }
+    .tag.sokuon { background: var(--coral-soft); color: #963725; }
+    .tag.yoon { background: var(--teal-soft); color: #185a53; }
+    .meaning { margin-left: 17px; color: #455b61; font-size: 10px; line-height: 1.45; }
+    .tip { margin: 1px 0 0 17px; color: #273f47; font-size: 10px; line-height: 1.5; }
+    .sheet-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.5;
+    }
+    .sheet-foot b { color: var(--ink); }
+    .folio { flex: none; font-family: var(--serif); font-weight: 700; letter-spacing: .06em; color: var(--coral); }
+    /* ---- page 2 ---- */
+    .page-two { padding-top: 9mm; }
+    .page-two h1 { font-size: 27px; }
+    .two-col { display: grid; grid-template-columns: 1.28fr .72fr; gap: 15px; align-items: start; margin-top: 9px; }
+    .script-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+    .script-row { display: grid; grid-template-columns: 24px 1fr; gap: 4px; padding: 5px 0 6px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+    .script-no { display: grid; place-items: center; align-self: start; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--ink); color: #fff7e8; font-family: var(--serif); font-weight: 700; font-size: 11px; line-height: 1; }
+    .script-row.required .script-no { background: var(--coral); }
+    .script-row.optional .script-no { background: var(--teal); }
+    .script-badge { display: inline-block; margin-left: 5px; padding: 0 4px; border-radius: 3px; vertical-align: 2px; font-family: var(--sans); font-size: 8px; font-weight: 700; line-height: 1.5; }
+    .required .script-badge { background: var(--coral-soft); color: #923524; }
+    .optional .script-badge { background: var(--teal-soft); color: #175a53; }
+    .script-jp { margin: 0; color: var(--ink-strong); font-family: var(--jp); font-size: 19px; font-weight: 800; line-height: 1.6; letter-spacing: .01em; }
+    .script-jp ruby { ruby-position: over; }
+    .script-jp rt { color: var(--teal); font-family: var(--jp); font-size: .43em; font-weight: 600; letter-spacing: .02em; }
+    .script-jp .arrow { color: var(--coral); font-family: var(--sans); font-size: 12px; font-weight: 700; margin: 0 3px; }
+    .script-aux { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 1px; color: var(--muted); font-size: 10.5px; line-height: 1.55; }
+    .script-aux .romaji { color: #54666c; font-style: italic; font-size: 10px; }
+    .script-tip { margin: 0; color: #70461d; font-size: 10px; line-height: 1.5; }
+    .side-card { padding: 10px 12px; border-radius: 8px; background: #f4efe3; border: 1px solid #ded4be; break-inside: avoid; }
+    .side-card + .side-card { margin-top: 9px; }
+    .side-card h2 { margin: 0 0 4px; font-size: 14px; line-height: 1.4; color: var(--ink-strong); }
+    .side-card p { margin: 0; font-size: 10.5px; line-height: 1.65; }
+    .side-kicker { margin: 0 0 2px; color: var(--teal); font-family: var(--serif); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+    .name-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 5px; margin: 6px 0; padding: 0; list-style: none; }
+    .name-grid li { display: flex; align-items: baseline; justify-content: space-between; gap: 3px; padding: 3px 6px; border: 1px solid #ded4be; border-radius: 4px; background: #fffdf7; font-size: 12px; line-height: 1.45; }
+    .name-grid li b { font-family: var(--jp); color: var(--ink-strong); }
+    .name-grid li span { font-family: var(--jp); color: var(--teal); font-weight: 650; }
+    .name-grid li.is-own { background: #f9f0d3; border-color: #d7b66a; }
+    .small-note { color: #54656a; font-size: 9px !important; line-height: 1.55 !important; }
+    .trap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 11px; }
+    .trap { padding: 7px 9px 8px; border: 1px solid #d8cfbf; border-radius: 6px; border-top: 3px solid var(--gold); break-inside: avoid; }
+    .trap:nth-child(2) { border-top-color: var(--coral); }
+    .trap:nth-child(3) { border-top-color: var(--teal); }
+    .trap:nth-child(4) { border-top-color: #2c5267; }
+    .trap h3 { margin: 0 0 2px; font-size: 12px; line-height: 1.45; color: var(--ink-strong); }
+    .trap h3 small { color: var(--muted); font-size: 8px; font-weight: 600; letter-spacing: .04em; display: block; line-height: 1.4; }
+    .trap p { margin: 0; font-size: 10.3px; line-height: 1.6; }
+    .trap p b { color: var(--coral); }
+    .drill {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+      margin-top: 10px;
+      padding: 9px 12px 10px;
+      border-radius: 8px;
+      background: #123845;
+      color: #f7efdf;
+      break-inside: avoid;
+    }
+    .drill h2 { margin: 0 0 3px; font-size: 14px; color: #f3d17e; }
+    .drill p { margin: 0; font-size: 10.5px; line-height: 1.65; color: #ede4d1; }
+    .drill .route-line { font-family: var(--jp); font-weight: 650; color: #fff7e8; }
+    .drill .drill-en { font-family: var(--serif); font-size: 9px; font-weight: 700; letter-spacing: .1em; color: #e8bc6c; margin-bottom: 2px; }
+    .check-list { margin: 0; padding: 0; list-style: none; }
+    .check-list li { position: relative; padding-left: 16px; font-size: 10.5px; line-height: 1.7; }
+    .check-list li::before { content: ""; position: absolute; left: 0; top: 4px; width: 8px; height: 8px; border: 1px solid #d5bd86; border-radius: 2px; }
+    .sources { margin-top: auto; padding-top: 7px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; line-height: 1.6; }
+    @media screen and (max-width: 860px) {
+      .toolbar { position: static; flex-wrap: wrap; padding: 12px 16px; }
+      .toolbar p { width: 100%; }
+      .sheets { padding: 16px 10px 28px; }
+      .sheet { width: 100%; height: auto; min-height: 0; padding: 20px 16px 16px; overflow: visible; }
+      .hero { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .hero-note { max-width: none; text-align: left; }
+      .exam-strip { grid-template-columns: 1fr; gap: 3px; }
+      .word-columns { grid-template-columns: 1fr; gap: 0; }
+      .jp { font-size: 19px; }
+      .kana { font-size: 14px; }
+      .meaning, .tip { font-size: 12px; }
+      .section-head { flex-wrap: wrap; }
+      .section-head small { white-space: normal; }
+      .two-col, .drill { grid-template-columns: 1fr; }
+      .script-jp { font-size: 21px; }
+      .script-aux, .script-tip { font-size: 12px; }
+      .side-card p, .drill p, .check-list li { font-size: 12px; }
+      .trap-grid { grid-template-columns: 1fr 1fr; }
+      .trap p { font-size: 12px; }
+      .sheet-foot { flex-direction: column; gap: 3px; margin-top: 15px; }
+    }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      html, body { background: #fff; }
+      body { font-size: 14px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toolbar { display: none !important; }
+      .sheets { display: block; padding: 0; }
+      .sheet { width: 210mm; height: 297mm; margin: 0; border: 0; box-shadow: none; break-after: page; page-break-after: always; overflow: hidden; }
+      .sheet:last-child { break-after: auto; page-break-after: auto; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <p><strong>合格电台 · 考前小抄</strong>　A4 正反两页，可带手机看，也可打印出来勾画。</p>
+    <div class="toolbar-actions">
+      <a class="tool-btn" href="index.html">← 返回练习</a>
+      <button class="tool-btn primary" type="button" id="printBtn">打印 / 存为 PDF</button>
+    </div>
+  </div>
+
+  <main class="sheets">
+    <!-- ============================ SHEET 1 ============================ -->
+    <article class="sheet" aria-labelledby="sheet1-title">
+      <div class="sheet-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">合</span>
+          <div><b>GOKAKU FM</b><small>合格电台 · 87.5</small></div>
+        </div>
+        <div class="sheet-meta"><b>EXAM EVE SHEET · 01</b><br>交际日语期末 · 考前速记</div>
+      </div>
+
+      <div class="hero">
+        <div>
+          <p class="kicker">Tonight’s last-minute radio note</p>
+          <h1 id="sheet1-title">20 个词，<em>读准比读快得分。</em></h1>
+        </div>
+        <p class="hero-note">先看词、出声读，再看假名核对。<br>最后用随机口试按考试顺序走一轮。</p>
+      </div>
+
+      <div class="exam-strip" role="note" aria-label="考试范围">
+        <div><span class="tag-no">01</span><b>单词朗读：</b>老师从 20 词中指定 10 个。</div>
+        <div><span class="tag-no">02</span><b>自我介绍：</b>问候、姓名、收尾先保底；学校、故乡、爱好是加分句。</div>
+      </div>
+
+      <div class="section-head">
+        <h2><span>01 /</span>二十词必考表</h2>
+        <small>声调记号与词表范围据老师 PDF · 中文为释义</small>
+      </div>
+      <p class="pitch-legend"><strong>声调怎么读：</strong><span class="dot">⓪ 平板</span>第 1 拍低，之后高，接助词也不降。<span class="dot">① 头高</span>第 1 拍高，第 2 拍起降。<span class="dot">②③④</span>第 1 拍低，升至高音，到数字那一拍后下一拍降。<span class="dot">–</span>资料未标，跟老师示范。</p>
+
+      <div class="word-columns">
+        <ol class="word-list" aria-label="必考词 1 到 10">
+          <li class="word-row">
+            <div class="word-line"><span class="num">01</span><strong class="jp">旅行</strong><span class="kana">りょこう</span><span class="accent zero" aria-label="声调 0">⓪</span><span class="tag yoon">拗音</span><span class="tag long">长音</span></div>
+            <div class="meaning">旅行；旅游</div>
+            <div class="tip">「りょ」挤成 1 拍；こ→う 把长音拖满 1 拍。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">02</span><strong class="jp">駅</strong><span class="kana">えき</span><span class="accent">①</span></div>
+            <div class="meaning">车站</div>
+            <div class="tip">え 高，き 马上低下来；不是两个都读高。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">03</span><strong class="jp">中国人</strong><span class="kana">ちゅうごくじん</span><span class="accent">④</span><span class="tag yoon">拗音</span><span class="tag long">长音</span></div>
+            <div class="meaning">中国人</div>
+            <div class="tip">「ちゅ」1 拍，う拖长；高到「く」，じ 起下降。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">04</span><strong class="jp">写真</strong><span class="kana">しゃしん</span><span class="accent zero">⓪</span><span class="tag yoon">拗音</span></div>
+            <div class="meaning">照片</div>
+            <div class="tip">「しゃ」是 1 拍，不是 し＋や；ん 用鼻音收住。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">05</span><strong class="jp">トイレ</strong><span class="kana">トイレ</span><span class="accent">①</span></div>
+            <div class="meaning">厕所；洗手间</div>
+            <div class="tip">ト 高，イ・レ 低；三拍短促、清楚。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">06</span><strong class="jp">名前</strong><span class="kana">なまえ</span><span class="accent zero">⓪</span></div>
+            <div class="meaning">名字；姓名</div>
+            <div class="tip">な低、ま高、え继续高；别吞掉最后的 え。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">07</span><strong class="jp">パスポート</strong><span class="kana">パスポート</span><span class="accent">③</span><span class="tag long">长音</span></div>
+            <div class="meaning">护照</div>
+            <div class="tip">共 5 拍；第 3 拍ポ 后降，长音「ー」仍占 1 拍。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">08</span><strong class="jp">これ</strong><span class="kana">これ</span><span class="accent zero">⓪</span></div>
+            <div class="meaning">这；这个</div>
+            <div class="tip">こ低、れ高；后面接助词也保持高。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">09</span><strong class="jp">コンビニ</strong><span class="kana">コンビニ</span><span class="accent zero">⓪</span></div>
+            <div class="meaning">便利店</div>
+            <div class="tip">ン 单独占 1 拍；コ低，ン・ビ・ニ 高，别读成「空比你」。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">10</span><strong class="jp">ありがとう</strong><span class="kana">ありがとう</span><span class="accent">②</span><span class="tag long">长音</span></div>
+            <div class="meaning">谢谢</div>
+            <div class="tip">と→う 长音拖满；あ低、り高，が・と・う 低。</div>
+          </li>
+        </ol>
+
+        <ol class="word-list" start="11" aria-label="必考词 11 到 20">
+          <li class="word-row">
+            <div class="word-line"><span class="num">11</span><strong class="jp">グッズ</strong><span class="kana">グッズ</span><span class="accent">①</span><span class="tag sokuon">促音</span></div>
+            <div class="meaning">周边商品；纪念品</div>
+            <div class="tip">グ 后停 1 拍，ッ 不发声；グ高，ズ低。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">12</span><strong class="jp">電話</strong><span class="kana">でんわ</span><span class="accent zero">⓪</span></div>
+            <div class="meaning">电话</div>
+            <div class="tip">で低、ん高、わ高；ん 是一整拍，不能吞。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">13</span><strong class="jp">スマホ</strong><span class="kana">スマホ</span><span class="accent zero">⓪</span></div>
+            <div class="meaning">智能手机</div>
+            <div class="tip">ス低、マ高、ホ高；三个音读利落。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">14</span><strong class="jp">病院</strong><span class="kana">びょういん</span><span class="accent zero">⓪</span><span class="tag yoon">拗音</span><span class="tag long">长音</span></div>
+            <div class="meaning">医院</div>
+            <div class="tip">びょ 1 拍、う拖长；い 和 ん 还要各占 1 拍，共 4 拍。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">15</span><strong class="jp">すみません</strong><span class="kana">すみません</span><span class="accent unmarked">未标</span></div>
+            <div class="meaning">不好意思；劳驾；对不起</div>
+            <div class="tip">5 拍读顺、读清楚；PDF 没标声调，调子跟老师。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">16</span><strong class="jp">ホテル</strong><span class="kana">ホテル</span><span class="accent">①</span></div>
+            <div class="meaning">酒店；旅馆</div>
+            <div class="tip">ホ 高、テ・ル 低；别受英语 hotel 的重音影响。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">17</span><strong class="jp">寒い</strong><span class="kana">さむい</span><span class="accent">②</span></div>
+            <div class="meaning">冷；寒冷</div>
+            <div class="tip">さ低、む高、い低；第 2 拍后马上落下来。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">18</span><strong class="jp">地下鉄</strong><span class="kana">ちかてつ</span><span class="accent zero">⓪</span></div>
+            <div class="meaning">地铁</div>
+            <div class="tip">四个音一拍不省；つ 轻弹舌尖，别读成「cu」。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">19</span><strong class="jp">苦手</strong><span class="kana">にがて</span><span class="accent zero">⓪</span></div>
+            <div class="meaning">不擅长；不喜欢；棘手</div>
+            <div class="tip">に低、が・て 高；读 にがて，不是「くるて」。</div>
+          </li>
+          <li class="word-row">
+            <div class="word-line"><span class="num">20</span><strong class="jp">水</strong><span class="kana">みず</span><span class="accent">②</span></div>
+            <div class="meaning">水</div>
+            <div class="tip">み低、ず高；后面接助词时立刻变低。</div>
+          </li>
+        </ol>
+      </div>
+
+      <footer class="sheet-foot">
+        <span><b>背诵顺序建议：</b>① 先过三组陷阱 ② 按 20 词表听常速→慢速→开口 ③ 最后练自我介绍。</span>
+        <span class="folio">GOKAKU FM · 1 / 2</span>
+      </footer>
+    </article>
+
+    <!-- ============================ SHEET 2 ============================ -->
+    <article class="sheet page-two" aria-labelledby="sheet2-title">
+      <div class="sheet-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">合</span>
+          <div><b>GOKAKU FM</b><small>合格电台 · 87.5</small></div>
+        </div>
+        <div class="sheet-meta"><b>EXAM EVE SHEET · 02</b><br>自我介绍 · 开口速记</div>
+      </div>
+
+      <div class="hero">
+        <div>
+          <p class="kicker">Your 45-second Japanese introduction</p>
+          <h1 id="sheet2-title">三句<em>保底</em>，六句<em>说清你是谁。</em></h1>
+        </div>
+        <p class="hero-note">红色编号是保底句，先说稳。<br>绿色编号是按你的经历写好的加分句。</p>
+      </div>
+
+      <div class="two-col">
+        <ol class="script-list" aria-label="自我介绍六句稿">
+          <li class="script-row required">
+            <span class="script-no">1</span>
+            <div>
+              <p class="script-jp">はじめまして。<span class="script-badge">必说 · 开场</span></p>
+              <p class="script-aux"><span class="romaji">Hajimemashite.</span><span>初次见面，你好。</span></p>
+              <p class="script-tip">尾音「て」轻轻收住，不要顺口加上「です」。</p>
+            </div>
+          </li>
+          <li class="script-row required">
+            <span class="script-no">2</span>
+            <div>
+              <p class="script-jp"><ruby>燕<rt>えん</rt></ruby><ruby>鑫<rt>きん</rt></ruby>です。<span class="script-badge">必说 · 姓名</span></p>
+              <p class="script-aux"><span class="romaji">Enkin desu.</span><span>我是燕鑫（えんきん）。</span><span>也可只用姓：<ruby>燕<rt>えん</rt></ruby>です。</span></p>
+              <p class="script-tip">えん＋きん，别读成中文拼音。若课堂教了别的全名读法，以老师为准；只报姓就说「えんです」（En desu）。</p>
+            </div>
+          </li>
+          <li class="script-row optional">
+            <span class="script-no">3</span>
+            <div>
+              <p class="script-jp"><ruby>長沙<rt>ちょうさ</rt></ruby><ruby>理工<rt>りこう</rt></ruby><ruby>大学<rt>だいがく</rt></ruby>の<ruby>二年生<rt>にねんせい</rt></ruby>です。<span class="script-badge">加分 · 学校</span></p>
+              <p class="script-aux"><span class="romaji">Chōsa rikō daigaku no ninensei desu.</span><span>我是长沙理工大学的大二学生。</span></p>
+              <p class="script-tip">切成块读：ちょうさ｜りこう｜だいがく｜の｜にねんせい｜です。</p>
+            </div>
+          </li>
+          <li class="script-row optional">
+            <span class="script-no">4</span>
+            <div>
+              <p class="script-jp"><ruby>故郷<rt>こきょう</rt></ruby>は<ruby>湖南<rt>こなん</rt></ruby>の<ruby>常徳<rt>じょうとく</rt></ruby>です。<span class="script-badge">加分 · 故乡</span></p>
+              <p class="script-aux"><span class="romaji">Kokyō wa Konan no Jōtoku desu.</span><span>我的故乡是湖南常德。</span></p>
+              <p class="script-tip">こきょう｜は｜こなん｜の｜じょうとく｜です。「湖南」读 こなん。</p>
+            </div>
+          </li>
+          <li class="script-row optional">
+            <span class="script-no">5</span>
+            <div>
+              <p class="script-jp"><ruby>電子工作<rt>でんしこうさく</rt></ruby>と<ruby>筋トレ<rt>きんトレ</rt></ruby>が<ruby>好き<rt>すき</rt></ruby>です。<span class="script-badge">加分 · 爱好</span></p>
+              <p class="script-aux"><span class="romaji">Denshi kōsaku to kintore ga suki desu.</span><span>我喜欢电子制作和健身。</span></p>
+              <p class="script-tip">でんしこうさく｜と｜きんトレ｜が｜すき｜です。电子科技＋健身，你的个人记忆点。</p>
+            </div>
+          </li>
+          <li class="script-row required">
+            <span class="script-no">6</span>
+            <div>
+              <p class="script-jp">どうぞ よろしく お<ruby>願い<rt>ねがい</rt></ruby>します。<span class="script-badge">必说 · 收尾</span></p>
+              <p class="script-aux"><span class="romaji">Dōzo yoroshiku onegaishimasu.</span><span>请多关照，谢谢！</span></p>
+              <p class="script-tip">分三段：どうぞ｜よろしく｜おねがいします。前面卡住，这句也要完整收尾。</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside aria-label="姓名读音与上场提醒">
+          <section class="side-card">
+            <p class="side-kicker">YOUR NAME IN JAPANESE</p>
+            <h2>你的名字，日语怎么读？</h2>
+            <ul class="name-grid" aria-label="燕鑫姓名与常见姓氏的日语读音">
+              <li class="is-own"><b>燕鑫</b><span>えんきん</span></li><li class="is-own"><b>燕（只姓）</b><span>えん</span></li>
+              <li><b>張</b><span>ちょう</span></li><li><b>劉</b><span>りゅう</span></li>
+              <li><b>陳</b><span>ちん</span></li><li><b>楊</b><span>よう</span></li>
+              <li><b>黄</b><span>こう</span></li><li><b>周</b><span>しゅう</span></li>
+              <li><b>呉</b><span>ご</span></li><li><b>孫</b><span>そん</span></li>
+            </ul>
+            <p class="small-note">前两格是你的姓名：燕鑫（えんきん）／只报姓燕（えん）。按老师确认的读法作答；也可在网站输入 1–6 个平假名自定。</p>
+          </section>
+          <section class="side-card">
+            <p class="side-kicker">STAGE NOTE</p>
+            <h2>上场，只记三件事</h2>
+            <p><b>1 · 先出声。</b>单词题先看词读出来，再揭晓假名自评。<br>
+            <b>2 · 说慢一点。</b>长音拖满、促音留白，比抢速度更清楚。<br>
+            <b>3 · 三句不断线。</b>はじめまして → ◯◯です → どうぞよろしくお願いします。</p>
+          </section>
+          <section class="side-card">
+            <p class="side-kicker">ONE-SECOND MEMORY</p>
+            <h2>用你自己来记</h2>
+            <p><b>长沙理工</b>＝ちょうさ・りこう<br><b>湖南常德</b>＝こなん・じょうとく<br><b>电子科技</b>＝でんしこうさく<br><b>健身</b>＝きんトレ<br>都是你的生活词，读起来更有画面。</p>
+          </section>
+        </aside>
+      </div>
+
+      <div class="section-head">
+        <h2><span>02 /</span>开口前，最后看一眼</h2>
+        <small>四个得分点 · 三个易错处</small>
+      </div>
+      <div class="trap-grid">
+        <section class="trap">
+          <h3>长音<small>LONG VOWEL · 拖满一拍</small></h3>
+          <p>こ<strong>う</strong>、と<strong>う</strong>、びょ<strong>う</strong>、<strong>ー</strong> 都是长音。元音或「ー」要再占一拍，<b>拖长，不是重读两遍</b>。</p>
+        </section>
+        <section class="trap">
+          <h3>促音<small>GEMINATE · 停住一拍</small></h3>
+          <p><strong>グッズ</strong>的「ッ」不发音，只停一拍。像先憋住气，再放出「ズ」，<b>别把「ッ」读成「つ」</b>。</p>
+        </section>
+        <section class="trap">
+          <h3>拗音<small>COMBINED SOUND · 一拍</small></h3>
+          <p><strong>りょ・しゃ・ちゅ・びょ</strong> 都只算一拍。先发前一个音，快速滑到小写的ょ／ゃ／ゅ，<b>不要拆成两个音</b>。</p>
+        </section>
+        <section class="trap">
+          <h3>声调<small>PITCH · 不是喊得更响</small></h3>
+          <p>看数字所在拍：<b>⓪ 平板</b>先低后高；<b>① 头高</b>第一拍高、马上降；<b>②+</b> 先低，高到数字拍后下一拍降。</p>
+        </section>
+      </div>
+
+      <div class="drill">
+        <section>
+          <p class="drill-en">TONIGHT’S 4-STOP RUN-THROUGH</p>
+          <h2>最后过一轮：四站，25 分钟</h2>
+          <p>发音诊所（约 4 分）→ 二十词电台（约 8 分）→ 自我介绍间（约 9 分）→ 随机口试（约 4 分）。<br><span class="route-line">听一遍 → 跟一遍 → 自己开口一遍 → 录音回听。</span></p>
+        </section>
+        <section>
+          <h2>合上小抄前，自己打勾</h2>
+          <ul class="check-list">
+            <li>三句保底能从开头连续说到结尾</li>
+            <li>常速、慢速范读都听过，至少开口跟过 1 次</li>
+            <li>随机口试开始前不看假名，先读出声</li>
+            <li>用手机录一遍，回听时只改一个最明显的问题</li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="sources"><b>使用说明：</b>范围为交际日语期末考试口试复习；范读音频为合成音，仅作自学示范，不替代任课老师读音与评分。考试能否携带资料、具体范围与题目以老师要求为准。配套练习：<b>合格电台 GOKAKU FM</b>（本地离线可用）。</p>
+      <footer class="sheet-foot">
+        <span>错题就回到「二十词电台」重听那一个词；最后一遍，永远留给开口。</span>
+        <span class="folio">GOKAKU FM · 2 / 2</span>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+  </script>
+</body>
+</html>
