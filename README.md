@@ -4,6 +4,8 @@
 
 **在线访问：** <https://xy877.github.io/gokaku-fm/>
 
+**考前小抄：** [网页版](https://xy877.github.io/gokaku-fm/cheatsheet.html) · [两页 A4 PDF](https://xy877.github.io/gokaku-fm/cheatsheet.pdf)
+
 ## 四站
 
 - **发音诊所**：三组长短音、促音、拗音最小对比，可切换常速与慢速。
